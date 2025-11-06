@@ -1,0 +1,217 @@
+<!-- ya.html -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - Hollow Threads</title>
+  <link rel="stylesheet" href="ya.css/style.css">
+  <style>
+    /* ... (garde tout ton CSS inchangé) ... */
+    /* Pour la compactness ici, réutilise ton CSS précédent tel quel. */
+    /* Copie exactement le CSS que tu avais dans ton original. */
+    :root{--bg:#0a0014;--card:#120022;--accent:#b26fff;--accent2:#5de0ff;--accent3:#ff8a4f;--muted:#a9a4c5;--glass:rgba(255,255,255,0.06);--radius:14px;--shadow:0 12px 40px rgba(105,50,200,0.5);font-family:'Poppins', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    *{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;padding:0}body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%, rgba(178,111,255,0.15), transparent 40%),radial-gradient(circle at 70% 80%, rgba(93,224,255,0.1), transparent 40%),radial-gradient(circle at 50% 50%, rgba(255,138,79,0.12), transparent 40%),linear-gradient(180deg, #05000b 0%, #0a0014 80%);background-blend-mode:screen;color:#f0eaff;overflow:hidden;padding:20px}
+    .card{width:100%;max-width:900px;background:linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));border-radius:var(--radius);box-shadow:0 20px 60px rgba(90,50,200,0.4);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;backdrop-filter:blur(14px)}
+    .panel-visual{padding:48px 40px;background:linear-gradient(135deg, rgba(178,111,255,0.15), rgba(255,138,79,0.1));display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}
+    .brand{display:flex;align-items:center;justify-content:center;gap:12px}
+    .logo{width:80px;height:80px;border-radius:20px;background:radial-gradient(circle at 30% 30%, var(--accent), var(--accent3));display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 8px 20px rgba(255,138,79,0.3);position:relative}
+    .logo img{width:100%;height:100%;object-fit:cover;border-radius:20px;filter:drop-shadow(0 0 8px rgba(178,111,255,0.6));transition:transform 0.3s ease}
+    .logo img:hover{transform:scale(1.05)}
+    h1{margin:0;font-size:30px;background:linear-gradient(90deg, var(--accent3), var(--accent), var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    p.lead{margin:0 auto;color:var(--muted);max-width:40ch}
+    .panel-form{padding:40px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0))}
+    form{width:100%;max-width:360px;text-align:center}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px;text-align:left}
+    .field{margin-bottom:16px}
+    input[type=text],input[type=password],input[type=email],input[type=number],select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:var(--glass);color:inherit;outline:none;font-size:15px;transition:0.3s}
+    input:focus,select:focus{box-shadow:0 0 12px rgba(255,138,79,0.4);border-color:var(--accent3)}
+    .row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    button.primary{width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent3),var(--accent),var(--accent2));color:white;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 10px 30px rgba(255,138,79,0.25);transition:0.3s}
+    button.primary:hover{transform:scale(1.03);box-shadow:0 0 25px rgba(255,138,79,0.4)}
+    .alt,.small{color:var(--muted);font-size:14px;text-align:center}
+    .alt a{color:var(--accent3);text-decoration:none}
+    .help-text{color:#ff8b8b;font-size:13px;margin-top:6px;display:none;text-align:left}
+    .show{display:block}
+    .pw-wrap{position:relative}
+    .pw-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px}
+    @media (max-width:900px){.card{grid-template-columns:1fr}.panel-visual{display:none}}
+    .footer{position:absolute;bottom:16px;width:100%;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="panel-visual">
+      <div class="brand">
+        <div class="logo">
+          <img src="./gojo.avif" alt="Gojo Logo" />
+        </div>
+        <div>
+          <div style="font-weight:700">Hollow Threads</div>
+          <div class="small">Awaken your style</div>
+        </div>
+      </div>
+      <h1>Step into the Hollow Realm</h1>
+      <p class="lead">Join the dimension where cursed energy meets fashion power.</p>
+    </div>
+
+    <div class="panel-form">
+      <!-- NOTE: le formulaire poste vers ya.php (action=register) -->
+      <form id="registerForm" action="ya.php" method="POST" novalidate>
+        <input type="hidden" name="action" value="register">
+        <strong style="font-size:18px">Create Your Account</strong>
+        <div class="small" style="margin-bottom:20px">Unleash your Hollow aura</div>
+
+        <div class="field">
+          <label for="firstname">First Name</label>
+          <input id="firstname" name="firstname" type="text" placeholder="Satoru" required>
+        </div>
+
+        <div class="field">
+          <label for="lastname">Last Name</label>
+          <input id="lastname" name="lastname" type="text" placeholder="Gojo" required>
+        </div>
+
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="18" max="25" placeholder="21" required>
+          <div class="help-text" id="ageHelp">Age must be between 18 and 25.</div>
+        </div>
+
+        <div class="field">
+          <label for="sex">Sex</label>
+          <select id="sex" name="sex" required>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="country">Country</label>
+          <input id="country" name="country" type="text" placeholder="Japan" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email or Username</label>
+          <input id="email" name="email" type="text" placeholder="gojo@domain.com" required>
+          <div class="help-text" id="emailHelp">Please enter a valid email or username (min 3 chars).</div>
+        </div>
+
+        <div class="field pw-wrap">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="••••••••" required>
+          <button type="button" class="pw-toggle" id="pwToggle">Show</button>
+          <div class="help-text" id="pwHelp">Password must be at least 8 characters and include 1 uppercase, 1 lowercase, 1 number and 1 special character.</div>
+        </div>
+
+        <div class="row" style="margin-bottom:18px">
+          <label class="checkbox"><input id="remember" name="remember" type="checkbox"> Remember me</label>
+          <a href="#" class="small">Forgot password?</a>
+        </div>
+
+        <button class="primary" type="submit">Register</button>
+
+        <div class="alt" style="margin-top:14px">
+          Already have an account? <a href="./ya2.html">Sign In</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer">© <span id="year"></span> Hollow Threads · All rights reserved</div>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const emailHelp = document.getElementById('emailHelp');
+    const pwHelp = document.getElementById('pwHelp');
+    const pwToggle = document.getElementById('pwToggle');
+    const age = document.getElementById('age');
+
+    pwToggle.addEventListener('click', () => {
+      const shown = password.type === 'text';
+      password.type = shown ? 'password' : 'text';
+      pwToggle.textContent = shown ? 'Show' : 'Hide';
+    });
+
+    function validEmailOrUser(v) {
+      if (!v) return false;
+      const emailLike = /.+@.+\..+/;
+      const userLike = /^[A-Za-z0-9._-]{3,}$/;
+      return emailLike.test(v) || userLike.test(v);
+    }
+
+    function validPassword(p) {
+      const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*])[A-Za-z\d!@#\$%\^&\*]{8,}$/;
+      return re.test(p);
+    }
+
+    form.addEventListener('submit', (e) => {
+      // vérifications côté client; si tout OK, on laisse le form se soumettre vers ya.php
+      let ok = true;
+      const ageVal = Number(age.value);
+
+      if (!validEmailOrUser(email.value.trim())) {
+        emailHelp.classList.add('show'); ok = false;
+      } else emailHelp.classList.remove('show');
+
+      if (!(ageVal >= 18 && ageVal <= 25)) {
+        document.getElementById('ageHelp').classList.add('show'); ok = false;
+      } else document.getElementById('ageHelp').classList.remove('show');
+
+      if (!validPassword(password.value)) {
+        pwHelp.classList.add('show'); ok = false;
+      } else pwHelp.classList.remove('show');
+
+      if (!ok) {
+        e.preventDefault(); // empêche l'envoi si erreurs
+        return;
+      }
+
+      // sinon le formulaire sera envoyé normalement (POST -> ya.php)
+      // show feedback utilisateur (bouton)
+      const btn = form.querySelector('.primary');
+      btn.textContent = 'Registering...';
+      btn.disabled = true;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const saved = localStorage.getItem('hollow_user');
+      if (saved) {
+        email.value = saved;
+        document.getElementById('remember').checked = true;
+      }
+    });
+    
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.querySelector('form');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault(); // Empêche le rechargement auto
+
+    const formData = new FormData(form);
+
+    // Envoie des données au PHP (ya.php)
+    const response = await fetch('ya.php', {
+      method: 'POST',
+      body: formData
+    });
+
+    const result = await response.text();
+
+    // Vérifie si tout s’est bien passé
+    if (result.includes('success') || result.trim() === '') {
+      // ✅ Redirection automatique vers realm.html
+      window.location.href = 'realm.html';
+    } else {
+      alert('Erreur : ' + result);
+    }
+  });
+});
+
+
+  </script>
+</body>
+</html>
